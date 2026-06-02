@@ -3,226 +3,185 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>尿道再建 — 分科会スライド</title>
+  <title>名大泌尿器科 尿道再建術 開始のご案内</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" />
   <style>
     :root {
-      --blue: #1a5fa8;
+      --blue: #003087;
+      --mid-blue: #1a5fa8;
       --light-blue: #e8f2fb;
-      --accent: #e74c3c;
-      --gray: #555;
+      --accent: #c8a000;
+      --red: #c0392b;
+      --gray: #444;
     }
     .reveal { font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif; }
-    .reveal h1, .reveal h2, .reveal h3 { color: var(--blue); font-weight: 700; }
-    .reveal .title-slide { background: linear-gradient(135deg, #1a5fa8 0%, #2980b9 100%); color: #fff; }
-    .reveal .title-slide h1, .reveal .title-slide h2 { color: #fff; }
-    .badge {
+    .reveal h1, .reveal h2, .reveal h3 { color: var(--blue); font-weight: 800; }
+    .reveal section { padding: 20px 40px; }
+
+    /* タイトルスライド */
+    .title-bg { background: linear-gradient(150deg, #003087 0%, #1a5fa8 60%, #2e86c1 100%) !important; }
+    .title-bg h1, .title-bg h2, .title-bg p { color: #fff !important; }
+    .title-bg .sub { opacity: 0.85; font-size: 0.85em; font-weight: 400; }
+    .title-bg .date-badge {
       display: inline-block; background: var(--accent); color: #fff;
-      border-radius: 4px; padding: 2px 10px; font-size: 0.65em; vertical-align: middle;
+      border-radius: 4px; padding: 4px 16px; font-size: 0.7em; font-weight: 700;
+      margin-bottom: 18px; letter-spacing: 0.05em;
     }
+    .title-bg .logo-area {
+      margin-top: 24px; font-size: 0.75em; opacity: 0.75;
+      border-top: 1px solid rgba(255,255,255,0.3); padding-top: 14px;
+    }
+
+    /* 汎用 */
     .box {
-      background: var(--light-blue); border-left: 5px solid var(--blue);
-      border-radius: 6px; padding: 14px 20px; margin: 10px 0;
+      background: var(--light-blue); border-left: 5px solid var(--mid-blue);
+      border-radius: 6px; padding: 12px 18px; margin: 10px 0; font-size: 0.82em;
     }
-    .box.red { background: #fdf0ef; border-color: var(--accent); }
+    .box.gold { background: #fffbe6; border-color: var(--accent); }
+    .box.red { background: #fdf0ef; border-color: var(--red); }
+
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
     .card {
-      background: #f5f9ff; border: 1px solid #b8d4f0; border-radius: 8px;
-      padding: 14px; text-align: center;
+      background: #f4f8ff; border: 2px solid #b8d4f0; border-radius: 10px;
+      padding: 16px 14px; text-align: center;
     }
+    .card .icon { font-size: 1.8em; margin-bottom: 6px; }
     .card h4 { margin: 0 0 6px; color: var(--blue); font-size: 0.85em; }
-    .card p { margin: 0; font-size: 0.75em; color: var(--gray); }
+    .card p { margin: 0; font-size: 0.73em; color: var(--gray); line-height: 1.5; }
+
+    .step { display: flex; align-items: flex-start; gap: 14px; margin: 8px 0; }
+    .step-num {
+      background: var(--mid-blue); color: #fff; border-radius: 50%;
+      width: 28px; height: 28px; display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0; font-weight: bold; font-size: 0.85em;
+    }
+    .step-body { font-size: 0.8em; padding-top: 4px; }
+
     .tag {
       display: inline-block; background: var(--blue); color: #fff;
-      border-radius: 20px; padding: 3px 12px; font-size: 0.7em; margin: 3px;
+      border-radius: 20px; padding: 3px 12px; font-size: 0.68em; margin: 3px;
     }
-    table.compare { width: 100%; border-collapse: collapse; font-size: 0.78em; }
-    table.compare th { background: var(--blue); color: #fff; padding: 8px; }
-    table.compare td { padding: 7px 10px; border-bottom: 1px solid #dde; }
-    table.compare tr:nth-child(even) td { background: #f0f5fb; }
-    ul.check li::before { content: "✓ "; color: var(--blue); font-weight: bold; }
-    ul.check { list-style: none; padding-left: 0; }
-    .step {
-      display: flex; align-items: flex-start; gap: 14px; margin: 8px 0;
+    .tag.gold { background: var(--accent); }
+
+    .hl { color: var(--red); font-weight: 700; }
+    .hl-blue { color: var(--mid-blue); font-weight: 700; }
+
+    .bignum { font-size: 2em; font-weight: 800; color: var(--mid-blue); }
+    .bignum span { font-size: 0.5em; font-weight: 400; color: var(--gray); }
+
+    table.t { width: 100%; border-collapse: collapse; font-size: 0.78em; }
+    table.t th { background: var(--blue); color: #fff; padding: 8px 10px; text-align: left; }
+    table.t td { padding: 7px 10px; border-bottom: 1px solid #dde; }
+    table.t tr:nth-child(even) td { background: #f0f5fb; }
+
+    .contact-box {
+      background: var(--blue); color: #fff; border-radius: 10px;
+      padding: 18px 24px; margin-top: 16px; font-size: 0.85em;
     }
-    .step-num {
-      background: var(--blue); color: #fff; border-radius: 50%;
-      width: 30px; height: 30px; display: flex; align-items: center;
-      justify-content: center; flex-shrink: 0; font-weight: bold; font-size: 0.9em;
-    }
-    .step-body { font-size: 0.82em; }
-    .highlight { color: var(--accent); font-weight: bold; }
+    .contact-box strong { color: var(--accent); }
   </style>
 </head>
 <body>
 <div class="reveal">
   <div class="slides">
 
-    <!-- 1. タイトル -->
-    <section class="title-slide" data-background-gradient="linear-gradient(135deg,#1a5fa8,#2980b9)">
-      <h1 style="font-size:1.6em; margin-bottom:0.2em;">尿道再建</h1>
-      <h2 style="font-size:1em; font-weight:400; opacity:0.9;">Urethral Reconstruction</h2>
-      <p style="margin-top:1.2em; opacity:0.8; font-size:0.75em;">分科会スライド</p>
+    <!-- ① タイトル -->
+    <section class="title-bg" data-background-color="#003087">
+      <div class="date-badge">2026年 新規開始</div>
+      <h1 style="font-size:1.55em; line-height:1.3; margin-bottom:0.15em;">
+        尿道再建術<br/>開始のご案内
+      </h1>
+      <p class="sub">Urethral Reconstruction — Now Available</p>
+      <div class="logo-area">
+        名古屋大学大学院医学系研究科<br/>
+        泌尿器科学教室
+      </div>
     </section>
 
-    <!-- 2. 概要 -->
+    <!-- ② 背景・課題 -->
     <section>
-      <h2>尿道再建とは</h2>
-      <div class="box">
-        <strong>定義：</strong>尿道狭窄・欠損・外傷などにより損なわれた尿道の連続性を外科的に回復させる手術
+      <h2>背景</h2>
+      <div class="box" style="margin-bottom:14px;">
+        尿道狭窄は <span class="hl-blue">QOL を著しく低下</span>させるにもかかわらず、
+        専門施設が少なく、患者が適切な治療を受けられていない現状がある
       </div>
-      <div class="two-col" style="margin-top:18px;">
-        <div>
-          <h4 style="color:var(--blue);">主な適応</h4>
-          <ul style="font-size:0.8em;">
-            <li>尿道狭窄（炎症性・医原性）</li>
-            <li>尿道下裂・上裂</li>
-            <li>外傷性尿道損傷</li>
-            <li>尿道癌切除後</li>
-            <li>性別適合手術</li>
-          </ul>
+      <div class="two-col">
+        <div class="card">
+          <div class="icon">😟</div>
+          <h4>患者の課題</h4>
+          <p>排尿困難・反復性UTI<br/>遠方施設への通院<br/>内視鏡治療の繰り返し</p>
         </div>
-        <div>
-          <h4 style="color:var(--blue);">症状</h4>
-          <ul style="font-size:0.8em;">
-            <li>排尿困難・尿勢低下</li>
-            <li>尿閉</li>
-            <li>反復性尿路感染</li>
-            <li>尿道瘻</li>
-          </ul>
+        <div class="card">
+          <div class="icon">🏥</div>
+          <h4>地域の課題</h4>
+          <p>東海地区での<br/>尿道再建専門施設が<br/>限られている</p>
         </div>
       </div>
     </section>
 
-    <!-- 3. 解剖学的分類 -->
+    <!-- ③ 名大での取り組み -->
     <section>
-      <h2>尿道の解剖学的分類</h2>
+      <h2>名大泌尿器科の取り組み</h2>
       <div class="three-col">
         <div class="card">
-          <h4>前部尿道</h4>
-          <p>陰茎部・球部<br/>外括約筋より遠位</p>
+          <div class="icon">🔬</div>
+          <h4>専門チーム</h4>
+          <p>尿道再建に特化した<br/>専門チームを編成</p>
         </div>
         <div class="card">
-          <h4>後部尿道</h4>
-          <p>膜様部・前立腺部<br/>外括約筋より近位</p>
+          <div class="icon">🦷</div>
+          <h4>口腔粘膜移植<br/>（BMG）</h4>
+          <p>Gold Standard 術式を<br/>積極的に導入</p>
         </div>
         <div class="card">
-          <h4>女性尿道</h4>
-          <p>全長約 4 cm<br/>再建難度が高い</p>
+          <div class="icon">🤝</div>
+          <h4>多職種連携</h4>
+          <p>口腔外科・形成外科と<br/>連携した周術期管理</p>
         </div>
       </div>
-      <div class="box" style="margin-top:20px; font-size:0.82em;">
-        <strong>ポイント：</strong>部位により血流・弾性が異なるため、再建術式の選択が変わる
+      <div class="box gold" style="margin-top:18px;">
+        <strong>目標：</strong>東海地区における尿道再建の<span class="hl-blue">地域センター</span>としての機能を担う
       </div>
     </section>
 
-    <!-- 4. 術式の選択 -->
+    <!-- ④ 対象・紹介基準 -->
     <section>
-      <h2>主な術式</h2>
-      <table class="compare">
+      <h2>対象疾患・紹介のご案内</h2>
+      <table class="t">
         <thead>
-          <tr><th>術式</th><th>適応</th><th>特徴</th></tr>
+          <tr><th>対象</th><th>具体例</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>端々吻合</strong></td><td>短区域狭窄（≤2 cm）</td><td>シンプル・成功率高い</td></tr>
-          <tr><td><strong>口腔粘膜移植<br/>(BMG)</strong></td><td>長区域・複雑例</td><td>生着率良好・合併症少</td></tr>
-          <tr><td><strong>皮弁法<br/>(fasciocutaneous)</strong></td><td>再狭窄・長区域</td><td>血行豊富・長尺対応</td></tr>
-          <tr><td><strong>尿道形成術<br/>(hypospadias)</strong></td><td>尿道下裂</td><td>多段階手術が必要なことも</td></tr>
+          <tr><td><strong>尿道狭窄</strong></td><td>炎症性・医原性（内視鏡後など）・外傷性</td></tr>
+          <tr><td><strong>尿道下裂</strong></td><td>成人例・小児再手術例</td></tr>
+          <tr><td><strong>尿道損傷後</strong></td><td>骨盤骨折後の後部尿道狭窄</td></tr>
+          <tr><td><strong>再手術例</strong></td><td>他院での尿道形成術後再狭窄</td></tr>
         </tbody>
       </table>
-    </section>
-
-    <!-- 5. 口腔粘膜移植 -->
-    <section>
-      <h2>口腔粘膜移植 (BMG) <span class="badge">Gold Standard</span></h2>
-      <div class="two-col">
-        <div>
-          <h4 style="color:var(--blue);">採取部位</h4>
-          <ul class="check" style="font-size:0.8em;">
-            <li>頬粘膜（最多）</li>
-            <li>下唇粘膜</li>
-            <li>舌粘膜</li>
-          </ul>
-          <h4 style="color:var(--blue); margin-top:16px;">利点</h4>
-          <ul class="check" style="font-size:0.8em;">
-            <li>湿潤環境に適応</li>
-            <li>毛髪なし</li>
-            <li>採取容易・縫合容易</li>
-            <li>長期成績良好</li>
-          </ul>
-        </div>
-        <div>
-          <h4 style="color:var(--blue);">配置法</h4>
-          <div class="box" style="font-size:0.78em; margin-bottom:10px;">
-            <strong>Dorsal onlay</strong><br/>尿道背側に移植片を当てる標準法
-          </div>
-          <div class="box" style="font-size:0.78em;">
-            <strong>Ventral onlay</strong><br/>腹側配置・内視鏡補助下でも可
-          </div>
-        </div>
+      <div class="box" style="margin-top:14px;">
+        内視鏡治療（DVIU）を <span class="hl">2 回以上繰り返している</span>症例は積極的にご紹介ください
       </div>
     </section>
 
-    <!-- 6. 手術ステップ -->
+    <!-- ⑤ まとめ・連絡先 -->
     <section>
-      <h2>手術の流れ（BMG 球部尿道）</h2>
-      <div class="step"><div class="step-num">1</div><div class="step-body"><strong>体位・準備：</strong>砕石位、尿道造影で狭窄部位確認</div></div>
-      <div class="step"><div class="step-num">2</div><div class="step-body"><strong>アプローチ：</strong>会陰切開、球部尿道を剥離・露出</div></div>
-      <div class="step"><div class="step-num">3</div><div class="step-body"><strong>尿道切開：</strong>狭窄部を縦切開（urethroplasty）</div></div>
-      <div class="step"><div class="step-num">4</div><div class="step-body"><strong>移植片採取：</strong>頬粘膜を採取、脂肪を薄く削ぐ</div></div>
-      <div class="step"><div class="step-num">5</div><div class="step-body"><strong>縫合・固定：</strong>移植片を尿道に縫合、カテーテル留置</div></div>
-      <div class="step"><div class="step-num">6</div><div class="step-body"><strong>閉創：</strong>球海綿体筋で被覆、会陰縫合</div></div>
-    </section>
-
-    <!-- 7. 合併症 -->
-    <section>
-      <h2>合併症と管理</h2>
-      <div class="two-col">
-        <div>
-          <div class="box red" style="font-size:0.8em; margin-bottom:12px;">
-            <strong>早期</strong><br/>
-            ・尿道瘻（2〜5%）<br/>
-            ・創感染・血腫<br/>
-            ・尿閉（カテーテル閉塞）
-          </div>
-          <div class="box red" style="font-size:0.8em;">
-            <strong>晩期</strong><br/>
-            ・再狭窄（10〜15%）<br/>
-            ・勃起障害<br/>
-            ・尿失禁（後部尿道）
-          </div>
-        </div>
-        <div>
-          <h4 style="color:var(--blue);">成功率の目安</h4>
-          <ul style="font-size:0.8em; margin-top:8px;">
-            <li>端々吻合：<span class="highlight">90–95%</span></li>
-            <li>BMG（初回）：<span class="highlight">85–90%</span></li>
-            <li>再手術例：<span class="highlight">70–80%</span></li>
-          </ul>
-          <div class="box" style="margin-top:14px; font-size:0.78em;">
-            術後 3〜6 か月で逆行性尿道造影により評価
-          </div>
-        </div>
+      <h2>ご紹介・お問い合わせ</h2>
+      <ul style="font-size:0.82em; margin-bottom:16px;">
+        <li>外来：<strong>毎週 ◯曜日　午前</strong>（尿道再建外来）</li>
+        <li>術前検査：逆行性尿道造影・尿流測定など</li>
+        <li>入院期間の目安：<strong>7〜10 日間</strong></li>
+      </ul>
+      <div class="contact-box">
+        📞 <strong>名古屋大学医学部附属病院 泌尿器科</strong><br/>
+        地域医療連携室を通じてご紹介いただけます<br/>
+        <span style="font-size:0.85em; opacity:0.85;">〒466-8550 名古屋市昭和区鶴舞町65番地</span>
       </div>
-    </section>
-
-    <!-- 8. ポイントまとめ -->
-    <section>
-      <h2>まとめ</h2>
-      <div class="box" style="margin-bottom:12px;">
-        <span class="tag">部位の同定</span> 前部 vs 後部で術式が大きく変わる
-      </div>
-      <div class="box" style="margin-bottom:12px;">
-        <span class="tag">長さの評価</span> ≤2 cm → 端々吻合、それ以上 → 移植・皮弁
-      </div>
-      <div class="box" style="margin-bottom:12px;">
-        <span class="tag">BMG</span> 長区域狭窄のゴールドスタンダード、生着率・成績良好
-      </div>
-      <div class="box">
-        <span class="tag">フォローアップ</span> 逆行性尿道造影 + 尿流測定で客観的評価
+      <div class="box gold" style="margin-top:14px; text-align:center; font-size:0.85em;">
+        患者さんのQOL向上のため、お気軽にご相談ください
       </div>
     </section>
 
@@ -230,7 +189,7 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
 <script>
-  Reveal.initialize({ hash: true, transition: 'slide', slideNumber: true });
+  Reveal.initialize({ hash: true, transition: 'fade', slideNumber: 'c/t' });
 </script>
 </body>
 </html>
